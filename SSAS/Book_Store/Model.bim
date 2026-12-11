@@ -1,0 +1,1279 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "discourageImplicitMeasures": true,
+    "dataSources": [
+      {
+        "name": "DESKTOP-AR0NRKO ",
+        "connectionString": "Provider=SQLOLEDB;Data Source=DESKTOP-AR0NRKO;Initial Catalog=Online Bookstore IS;Integrated Security=SSPI;Persist Security Info=false",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimBook",
+        "columns": [
+          {
+            "name": "Book_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Book_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Book_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Book_ID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "ISBN",
+            "dataType": "string",
+            "sourceColumn": "ISBN",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Book_Title",
+            "dataType": "string",
+            "sourceColumn": "Book_Title",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Category_Name",
+            "dataType": "string",
+            "sourceColumn": "Category_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Price",
+            "dataType": "double",
+            "sourceColumn": "Price",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "IsDeleted",
+            "dataType": "boolean",
+            "sourceColumn": "IsDeleted",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimBook",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimBook].*   FROM [DWH].[DimBook] ",
+              "dataSource": "DESKTOP-AR0NRKO "
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Book Hierarchy",
+            "levels": [
+              {
+                "name": "Category_Name",
+                "ordinal": 0,
+                "column": "Category_Name"
+              },
+              {
+                "name": "Book_Title",
+                "ordinal": 1,
+                "column": "Book_Title"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimBook].*   FROM [DWH].[DimBook] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimBook"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Date_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "FullDate",
+            "formatString": "General Date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "sortByColumn": "Month",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "sourceProviderType": "SmallInt"
+          },
+          {
+            "name": "DayOfWeek",
+            "dataType": "int64",
+            "sourceColumn": "DayOfWeek",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimDate].*   FROM [DWH].[DimDate] ",
+              "dataSource": "DESKTOP-AR0NRKO "
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Quarter"
+              },
+              {
+                "name": "MonthName",
+                "ordinal": 2,
+                "column": "MonthName"
+              },
+              {
+                "name": "FullDate",
+                "ordinal": 3,
+                "column": "FullDate"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimDate].*   FROM [DWH].[DimDate] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimDate"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimPaymentMethod",
+        "columns": [
+          {
+            "name": "PaymentMethod_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "PaymentMethod_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "PaymentMethod",
+            "dataType": "string",
+            "sourceColumn": "PaymentMethod",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPaymentMethod",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimPaymentMethod].*   FROM [DWH].[DimPaymentMethod] ",
+              "dataSource": "DESKTOP-AR0NRKO "
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimPaymentMethod].*   FROM [DWH].[DimPaymentMethod] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimPaymentMethod"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimPromotionBenefit",
+        "columns": [
+          {
+            "name": "PromotionBenefit_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "PromotionBenefit_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "PromotionBenefit_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "PromotionBenefit_ID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "PromotionPackage_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "PromotionPackage_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Benefit_Code",
+            "dataType": "string",
+            "sourceColumn": "Benefit_Code",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Benefit_Name",
+            "dataType": "string",
+            "sourceColumn": "Benefit_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Discount_Percent",
+            "dataType": "double",
+            "sourceColumn": "Discount_Percent",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "IsDeleted",
+            "dataType": "boolean",
+            "sourceColumn": "IsDeleted",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPromotionBenefit",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimPromotionBenefit].*   FROM [DWH].[DimPromotionBenefit] ",
+              "dataSource": "DESKTOP-AR0NRKO "
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimPromotionBenefit].*   FROM [DWH].[DimPromotionBenefit] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimPromotionBenefit"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimPromotionPackage",
+        "columns": [
+          {
+            "name": "PromotionPackage_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "PromotionPackage_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Promotion_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Promotion_ID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Promotion_Code",
+            "dataType": "string",
+            "sourceColumn": "Promotion_Code",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Promotion_Name",
+            "dataType": "string",
+            "sourceColumn": "Promotion_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "IsDeleted",
+            "dataType": "boolean",
+            "sourceColumn": "IsDeleted",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPromotionPackage",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimPromotionPackage].*   FROM [DWH].[DimPromotionPackage] ",
+              "dataSource": "DESKTOP-AR0NRKO "
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimPromotionPackage].*   FROM [DWH].[DimPromotionPackage] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimPromotionPackage"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "FactSales",
+        "columns": [
+          {
+            "name": "FactSales_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "FactSales_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "SalesLineID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SalesLineID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "SaleID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SaleID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "ReceiptNumber",
+            "dataType": "string",
+            "sourceColumn": "ReceiptNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LineNumber",
+            "dataType": "int64",
+            "sourceColumn": "LineNumber",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Book_SK",
+            "dataType": "int64",
+            "sourceColumn": "Book_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Date_SK",
+            "dataType": "int64",
+            "sourceColumn": "Date_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "PaymentMethod_SK",
+            "dataType": "int64",
+            "sourceColumn": "PaymentMethod_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "PromotionPackage_SK",
+            "dataType": "int64",
+            "sourceColumn": "PromotionPackage_SK",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "UnitPrice",
+            "dataType": "double",
+            "sourceColumn": "UnitPrice",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "DiscountAmount",
+            "dataType": "double",
+            "sourceColumn": "DiscountAmount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "IsDeleted",
+            "dataType": "boolean",
+            "isHidden": true,
+            "sourceColumn": "IsDeleted",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "type": "calculated",
+            "name": "Gross Amount",
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "expression": "FactSales[Quantity] * FactSales[UnitPrice]"
+          },
+          {
+            "type": "calculated",
+            "name": "Net Amount",
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "expression": "[Gross Amount]-[DiscountAmount]"
+          },
+          {
+            "type": "calculated",
+            "name": "Discount Percentage",
+            "dataType": "double",
+            "expression": "DIVIDE([DiscountAmount],[Gross Amount],0)",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "type": "calculated",
+            "name": "Promotion Status",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": [
+              "",
+              "IF(",
+              "    FactSales[PromotionPackage_SK] = -1,",
+              "    \"Regular\",",
+              "    \"Promotional\"",
+              ")"
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[FactSales].*   FROM [DWH].[FactSales] ",
+              "dataSource": "DESKTOP-AR0NRKO "
+            },
+            "annotations": [
+              {
+                "name": "TableWidgetSerialization",
+                "value": [
+                  "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"TableWidgetSerialization\"><AnnotationContent><![CDATA[<?xml version=\"1.0\"?>",
+                  "<TableWidgetGridSerialization xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">",
+                  "  <ColumnSuggestedType />",
+                  "  <ColumnFormat />",
+                  "  <ColumnAccuracy />",
+                  "  <ColumnCurrencySymbol />",
+                  "  <ColumnPositivePattern />",
+                  "  <ColumnNegativePattern />",
+                  "  <ColumnWidths>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>FactSales_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>94</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>SalesLineID</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>85</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>SaleID</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>61</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>ReceiptNumber</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>103</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>LineNumber</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>86</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>Book_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>71</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>Date_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>71</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>PaymentMethod_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>126</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>PromotionPackage_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>136</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>Quantity</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>72</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>UnitPrice</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>72</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>DiscountAmount</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>108</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>IsDeleted</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>76</int>",
+                  "      </value>",
+                  "    </item>",
+                  "  </ColumnWidths>",
+                  "  <ColumnDisplayIndex>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>FactSales_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>0</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>SalesLineID</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>1</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>SaleID</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>2</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>ReceiptNumber</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>3</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>LineNumber</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>4</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>Book_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>5</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>Date_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>6</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>PaymentMethod_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>7</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>PromotionPackage_SK</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>8</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>Quantity</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>9</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>UnitPrice</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>10</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>DiscountAmount</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>11</int>",
+                  "      </value>",
+                  "    </item>",
+                  "    <item>",
+                  "      <key>",
+                  "        <string>IsDeleted</string>",
+                  "      </key>",
+                  "      <value>",
+                  "        <int>12</int>",
+                  "      </value>",
+                  "    </item>",
+                  "  </ColumnDisplayIndex>",
+                  "  <ColumnFrozen />",
+                  "  <ColumnChecked />",
+                  "  <ColumnFilter />",
+                  "  <SelectionFilter />",
+                  "  <FilterParameters />",
+                  "  <IsSortDescending>false</IsSortDescending>",
+                  "</TableWidgetGridSerialization>]]></AnnotationContent></Gemini>"
+                ]
+              }
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross Sales",
+            "expression": [
+              "",
+              "SUMX(",
+              "    FactSales,",
+              "    FactSales[Quantity] * FactSales[UnitPrice]",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Total Discount",
+            "expression": [
+              "",
+              "SUM(FactSales[DiscountAmount])"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Net Sales",
+            "expression": [
+              "",
+              "[Gross Sales] - [Total Discount]"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Total Orders",
+            "expression": [
+              "",
+              "DISTINCTCOUNT(FactSales[ReceiptNumber])"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Total Units Sold",
+            "expression": [
+              "",
+              "SUM(FactSales[Quantity])"
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Net Sales],",
+              "    [Total Orders],",
+              "    0",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Discount Rate %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Total Discount],",
+              "    [Gross Sales],",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Unique Books Sold",
+            "expression": [
+              "",
+              "DISTINCTCOUNT(FactSales[Book_SK])"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Total Sales Lines",
+            "expression": [
+              "",
+              "COUNTROWS(FactSales)"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Promotional Net Sales",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Net Sales],",
+              "    FILTER(",
+              "        VALUES(DimPromotionPackage[PromotionPackage_SK]),",
+              "        DimPromotionPackage[PromotionPackage_SK] > 0",
+              "    )",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Regular Net Sales",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Net Sales],",
+              "    FactSales[PromotionPackage_SK] = -1",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Promotion Usage %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    CALCULATE(",
+              "        [Total Sales Lines],",
+              "        FILTER(",
+              "            VALUES(DimPromotionPackage[PromotionPackage_SK]),",
+              "            DimPromotionPackage[PromotionPackage_SK] > 0",
+              "        )",
+              "    ),",
+              "    [Total Sales Lines],",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Promotion Discount",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Total Discount],",
+              "    KEEPFILTERS(FactSales[PromotionPackage_SK] > 0)",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[FactSales].*   FROM [DWH].[FactSales] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "FactSales"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          },
+          {
+            "name": "TableWidgetSerialization",
+            "value": [
+              "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"TableWidgetSerialization\"><AnnotationContent><![CDATA[<?xml version=\"1.0\"?>",
+              "<TableWidgetGridSerialization xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">",
+              "  <ColumnSuggestedType />",
+              "  <ColumnFormat />",
+              "  <ColumnAccuracy />",
+              "  <ColumnCurrencySymbol />",
+              "  <ColumnPositivePattern />",
+              "  <ColumnNegativePattern />",
+              "  <ColumnWidths>",
+              "    <item>",
+              "      <key>",
+              "        <string>FactSales_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>94</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>SalesLineID</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>85</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>SaleID</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>61</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>ReceiptNumber</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>103</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>LineNumber</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>86</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>Book_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>71</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>Date_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>71</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>PaymentMethod_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>126</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>PromotionPackage_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>136</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>Quantity</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>72</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>UnitPrice</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>72</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>DiscountAmount</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>108</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>IsDeleted</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>76</int>",
+              "      </value>",
+              "    </item>",
+              "  </ColumnWidths>",
+              "  <ColumnDisplayIndex>",
+              "    <item>",
+              "      <key>",
+              "        <string>FactSales_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>0</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>SalesLineID</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>1</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>SaleID</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>2</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>ReceiptNumber</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>3</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>LineNumber</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>4</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>Book_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>5</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>Date_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>6</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>PaymentMethod_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>7</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>PromotionPackage_SK</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>8</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>Quantity</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>9</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>UnitPrice</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>10</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>DiscountAmount</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>11</int>",
+              "      </value>",
+              "    </item>",
+              "    <item>",
+              "      <key>",
+              "        <string>IsDeleted</string>",
+              "      </key>",
+              "      <value>",
+              "        <int>12</int>",
+              "      </value>",
+              "    </item>",
+              "  </ColumnDisplayIndex>",
+              "  <ColumnFrozen />",
+              "  <ColumnChecked />",
+              "  <ColumnFilter />",
+              "  <SelectionFilter />",
+              "  <FilterParameters />",
+              "  <IsSortDescending>false</IsSortDescending>",
+              "</TableWidgetGridSerialization>]]></AnnotationContent></Gemini>"
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "473c6e5d-8f5e-4fa3-9eef-1a90be2f6c5f",
+        "fromTable": "FactSales",
+        "fromColumn": "PaymentMethod_SK",
+        "toTable": "DimPaymentMethod",
+        "toColumn": "PaymentMethod_SK"
+      },
+      {
+        "name": "f7ff4b48-b22e-4367-9d40-29aa949eff4e",
+        "fromTable": "FactSales",
+        "fromColumn": "PromotionPackage_SK",
+        "toTable": "DimPromotionPackage",
+        "toColumn": "PromotionPackage_SK"
+      },
+      {
+        "name": "57087077-991a-4aa7-ac95-832452fe1080",
+        "fromTable": "FactSales",
+        "fromColumn": "Book_SK",
+        "toTable": "DimBook",
+        "toColumn": "Book_SK"
+      },
+      {
+        "name": "aa9cdaa0-8229-469c-b602-667fd20e0cce",
+        "fromTable": "FactSales",
+        "fromColumn": "Date_SK",
+        "toTable": "DimDate",
+        "toColumn": "Date_SK"
+      },
+      {
+        "name": "e767579f-e6bd-4091-8ae5-5c5906803e3f",
+        "fromTable": "DimPromotionBenefit",
+        "fromColumn": "PromotionPackage_SK",
+        "toTable": "DimPromotionPackage",
+        "toColumn": "PromotionPackage_SK",
+        "crossFilteringBehavior": "bothDirections"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Bookstore_Admin",
+        "modelPermission": "administrator"
+      },
+      {
+        "name": "Bookstore_Readers",
+        "modelPermission": "read"
+      },
+      {
+        "name": "Bookstore_Category_Reader",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "DimBook",
+            "filterExpression": "[Category_Name] = \"Fiction\""
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
