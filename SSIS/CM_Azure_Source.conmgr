@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CM_Azure_Source"
+  DTS:DTSID="{7DC4CEFA-7A17-41ED-9569-7E85F90EF36A}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=datab5.database.windows.net;User ID=student_b5;Initial Catalog=datab5;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-Package-{7DC4CEFA-7A17-41ED-9569-7E85F90EF36A}datab5.database.windows.net.datab5.student_b5;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAyDMBQv0MxkOB5thuOr33AQAAAAACAAAAAAAQZgAAAAEAACAAAADFdsEo6skoLtANmIb1McvuAdAtFJfxmGFGyzuC0vlowAAAAAAOgAAAAAIAACAAAACJZxbh39UWSwk14cMgy76CaAhr7puKtKfn6xmq4zXIpYAAAAC48PYN8reeWh4Z6KJLRBUc+3fvCiQ0d7bnxaAgCEsSLy6elLBbmTzM6E4LRodruLzPKM/9Yk83qF8/NE4HUy/xjTJNRlFvynwikphM+BZarkBqW2ilnDCFpw5xl3W4Ni/VAVv8PVv6BGpU/9gP8qDB/l2O3kj1QRCi783hKQpizUAAAAD2/zZXIJC2jCBE7J82md9MvxSeoHMJ12AwY3oQryjSAhHvGXGteMKh4DOMVH4by/An6yIZTa52YUts+goivyvf</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

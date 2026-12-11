@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CM_Local_Destination 2"
+  DTS:DTSID="{01DAE1C3-65F3-4DE2-AEDF-F6D6482E8B83}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=DESKTOP-AR0NRKO;Initial Catalog=Online Bookstore IS;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-ODS-{01DAE1C3-65F3-4DE2-AEDF-F6D6482E8B83}DESKTOP-AR0NRKO.Online Bookstore IS;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
