@@ -147,7 +147,9 @@ Online-Bookstore-Data-Warehouse/
 
 The Power BI dashboard provides interactive reporting and business insights based on the Data Warehouse.
 
-![Power BI Dashboard](docs/dashboard/Dashboard.png)
+![Power BI Dashboard](docs/Dashboard-Page-1.png)
+![Power BI Dashboard](docs/Dashboard-Page-2.png)
+![Power BI Dashboard](docs/Dashboard-Page-3.png)
 
 ## Author
 
