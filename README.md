@@ -16,7 +16,7 @@ It includes two implementations:
 
 - **On-Premises:** SQL Server, SSIS, SSAS Tabular, and Power BI.
 - **Cloud:** Microsoft Fabric using Data Pipelines, Lakehouses, PySpark Notebooks, Warehouse, and Power BI.
-- 
+
 ## Design Decisions
 
 - **Fully incremental pipeline:** source tables are fully scanned on each ODS load to detect new, updated, and deleted records. Only detected changes are propagated to the staging and warehouse layers.
@@ -49,7 +49,7 @@ The Data Warehouse is then connected to:
 
 The cloud implementation uses Microsoft Fabric services:
 
-- **Source:** Online Bookstore database hosted on SQL Server.
+- **Source:** Online Bookstore database hosted on Azure SQL Database.
 - **Data Pipelines:** Handle data ingestion and orchestration.
 - **ODS Lakehouse:** Receives source data through Pipelines.
 - **STG Lakehouse:** Uses PySpark Notebooks for data transformation and validation.
