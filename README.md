@@ -1,6 +1,6 @@
 # Online Bookstore – Data Warehouse & Business Intelligence
 
-An end-to-end Data Engineering and Business Intelligence project built around an Online Bookstore database. The project demonstrates data integration, ETL development, dimensional modeling, data warehousing, semantic modeling, and interactive reporting using both **On-Premises SQL Server** and **Microsoft Fabric**.
+An end-to-end Data Engineering and Business Intelligence project built around an Online Bookstore database. The project demonstrates data integration, ETL development, dimensional modeling, data warehousing, semantic modeling, and interactive reporting using both **On-Premises SQL Server** and **Microsoft Fabric** Both implementations use the same Azure SQL Database as their source.
 
 ## Training Context
 
@@ -117,7 +117,7 @@ The Fabric implementation separates responsibilities across its components:
 
 | Category | Technologies |
 |---|---|
-| Databases | SQL Server, Azure SQL |
+| Databases | SQL Server, Azure SQL Database |
 | ETL | SSIS, PySpark |
 | Cloud Platform | Microsoft Fabric |
 | Data Storage | Lakehouse, Warehouse |
@@ -134,16 +134,24 @@ Online-Bookstore-Data-Warehouse/
 ├── README.md
 │
 ├── docs/
-│    
+│   ├── On-Premises-Bookstore-Data-Pipeline.png
+│   ├── Microsoft-Fabric-Bookstore-Architecture-Flow.png
+│   ├── conceptual-model.png
+│   ├── ERD-Source-Diagram.png
+│   ├── dwh-star-schema.png
+│   ├── Dashboard-Page-1.png
+│   ├── Dashboard-Page-2.png
+│   └── Dashboard-Page-3.png
 │
 ├── SQL/
 │   ├── ddl/
 │   └── stored-procedures/
+│
 ├── SSIS/
 │
 ├── SSAS/
 │
-├── Dashboard/
+└── Dashboard/
 ```
 
 ## Project Deliverables
