@@ -29,7 +29,6 @@ The Data Warehouse is then connected to:
 - **Power BI:** Provides interactive dashboards and reports.
 
 ![On-Premises Architecture](docs/On-Premises-Bookstore-Data-Pipeline.png)
-
 ### 2. Microsoft Fabric Architecture
 
 The cloud implementation uses Microsoft Fabric services:
@@ -41,7 +40,7 @@ The cloud implementation uses Microsoft Fabric services:
 - **DWH Warehouse:** Loads dimensional and fact data through Stored Procedures.
 - **Power BI:** Connects to the semantic model for reporting and visualization.
 
-![Microsoft Fabric Architecture](docs/diagrams/fabric-architecture.png)
+![Microsoft Fabric Architecture](docs/Microsoft-Fabric-Bookstore-Architecture-Flow.png)
 
 ## Data Modeling
 
@@ -49,13 +48,13 @@ The cloud implementation uses Microsoft Fabric services:
 
 Provides a high-level view of the main business entities and their relationships.
 
-![Conceptual Data Model](docs/diagrams/conceptual-model.png)
+![Conceptual Data Model](docs/conceptual-model.png)
 
 ### Source ERD
 
 Represents the source database tables, attributes, and physical relationships.
 
-![Source ERD](docs/diagrams/source-erd.png)
+![Source ERD](docs/ERD-Source-Diagram.png)
 
 ### Data Warehouse Model
 
@@ -73,7 +72,7 @@ The DWH follows a dimensional modeling approach with a central FactSales table a
 
 The model includes surrogate keys, business keys, and deletion tracking.
 
-![DWH Star Schema](docs/diagrams/dwh-star-schema.png)
+![DWH Star Schema](docs/dwh-star-schema.png)
 
 ## ETL & Data Engineering
 
@@ -119,22 +118,16 @@ Online-Bookstore-Data-Warehouse/
 ├── README.md
 │
 ├── docs/
-│   ├── diagrams/
-│   └── dashboard/
+│    
 │
-├── sql/
+├── SQL/
 │   ├── ddl/
 │   └── stored-procedures/
+├── SSIS/
 │
-├── ssis/
+├── SSAS/
 │
-├── ssas/
-│
-├── powerbi/
-│
-└── fabric/
-    ├── notebooks/
-    └── pipelines/
+├── Dashboard/
 ```
 
 ## Project Deliverables
@@ -165,3 +158,8 @@ Junior Data Engineer
 - [GitHub](https://github.com/Abdallah531)
 - [LinkedIn](https://linkedin.com/in/abdullah-mahmoud-960a1b255)
 - [Portfolio](https://abdallah531.github.io/AbdullahMahmoud.github.io)
+## Training Context
+
+This project was developed as part of the **Data Engineering Track at GBG Academy**, providing hands-on experience in building end-to-end data engineering and business intelligence solutions.
+
+The implementation covers both On-Premises and Cloud architectures, applying practical concepts in ETL development, data warehousing, dimensional modeling, and data visualization.
