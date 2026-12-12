@@ -1,6 +1,8 @@
 # Online Bookstore – Data Warehouse & Business Intelligence
 
-An end-to-end Data Engineering and Business Intelligence project built around an Online Bookstore database. The project demonstrates data integration, ETL development, dimensional modeling, data warehousing, semantic modeling, and interactive reporting using both **On-Premises SQL Server** and **Microsoft Fabric** Both implementations use the same Azure SQL Database as their source.
+An end-to-end Data Engineering and Business Intelligence project built around an Online Bookstore database. The project demonstrates data integration, ETL development, dimensional modeling, data warehousing, semantic modeling, and interactive reporting using both **On-Premises SQL Server** and **Microsoft Fabric**.
+
+Both implementations use the same Azure SQL Database as their source.
 
 ## Training Context
 
