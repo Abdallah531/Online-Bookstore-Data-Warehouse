@@ -2,6 +2,12 @@
 
 An end-to-end Data Engineering and Business Intelligence project built around an Online Bookstore database. The project demonstrates data integration, ETL development, dimensional modeling, data warehousing, semantic modeling, and interactive reporting using both **On-Premises SQL Server** and **Microsoft Fabric**.
 
+## Training Context
+
+This project was developed as part of the **Data Engineering Track at GBG Academy**, providing hands-on experience in building end-to-end data engineering and business intelligence solutions.
+
+The implementation covers both On-Premises and Cloud architectures, applying practical concepts in ETL development, data warehousing, dimensional modeling, and data visualization.
+
 ## Project Overview
 
 The project transforms operational bookstore data into structured, analytics-ready data to support business reporting and analysis.
@@ -10,6 +16,16 @@ It includes two implementations:
 
 - **On-Premises:** SQL Server, SSIS, SSAS Tabular, and Power BI.
 - **Cloud:** Microsoft Fabric using Data Pipelines, Lakehouses, PySpark Notebooks, Warehouse, and Power BI.
+- 
+## Design Decisions
+
+- **Fully incremental pipeline:** source tables are fully scanned on each ODS load to detect new, updated, and deleted records. Only detected changes are propagated to the staging and warehouse layers.
+- **Change tracking:** the `IsNew` flag marks new (1), updated (2), and deleted (3) records across ODS and STG, and is reset to 0 after successful processing.
+- **ODS as a persistent landing layer:** source data is retained between runs, with no truncation.
+- **Surrogate key preservation:** existing surrogate keys are kept during incremental loads, and new keys are generated only for new dimension members.
+- **Soft deletes:** deleted records stay in the warehouse and are flagged with `IsDeleted` instead of being physically removed.
+- **Inferred members:** `DimBook` and `DimPromotionPackage` support inferred members for IDs found in sales but missing from master data.
+- **Unknown members (-1):** used for missing or unmatched Book and Promotion keys.
 
 ## Architecture
 
@@ -141,7 +157,6 @@ Online-Bookstore-Data-Warehouse/
 - SSIS ETL solution.
 - SSAS Tabular model.
 - Power BI dashboard.
-- Fabric notebooks and pipelines.
 
 ## Dashboard Preview
 
@@ -160,8 +175,3 @@ Junior Data Engineer
 - [GitHub](https://github.com/Abdallah531)
 - [LinkedIn](https://linkedin.com/in/abdullah-mahmoud-960a1b255)
 - [Portfolio](https://abdallah531.github.io/AbdullahMahmoud.github.io)
-## Training Context
-
-This project was developed as part of the **Data Engineering Track at GBG Academy**, providing hands-on experience in building end-to-end data engineering and business intelligence solutions.
-
-The implementation covers both On-Premises and Cloud architectures, applying practical concepts in ETL development, data warehousing, dimensional modeling, and data visualization.
