@@ -184,4 +184,4 @@ Junior Data Engineer
 
 - [GitHub](https://github.com/Abdallah531)
 - [LinkedIn](https://linkedin.com/in/abdullah-mahmoud-960a1b255)
-- [Portfolio](https://abdallah531.github.io/AbdullahMahmoud.github.io)
+- [Portfolio](https://abdallah531.github.io/)
